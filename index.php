@@ -2,7 +2,7 @@
 <?php include 'templates/header.php'; ?>
 
 <!-- Hero Section -->
-<section class="hero">
+<section class="hero modern-hero">
     <div class="hero-content">
         <h1>Advanced Care, Community Focus</h1>
         <p>Welcome to Gutu Rural Hospital. Your health is our priority. Experience compassionate care combined with cutting-edge technology.</p>
@@ -10,7 +10,31 @@
     </div>
 </section>
 
-<!-- Other sections for the landing page -->
+<!-- Animated Stats Section -->
+<section id="stats" class="landing-section modern-stats">
+    <div class="stat-item">
+        <i class="fas fa-users"></i>
+        <h3 class="stat-number" data-count="10000">0+</h3>
+        <p>Happy Patients</p>
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-user-md"></i>
+        <h3 class="stat-number" data-count="50">0+</h3>
+        <p>Specialist Doctors</p>
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-procedures"></i>
+        <h3 class="stat-number" data-count="500">0+</h3>
+        <p>Successful Surgeries</p>
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-award"></i>
+        <h3 class="stat-number" data-count="20">0+</h3>
+        <p>Years of Experience</p>
+    </div>
+</section>
+
+<!-- About Us Section -->
 <section id="about" class="landing-section">
     <h2>About Us</h2>
     <p>Gutu Rural Hospital has been a cornerstone of community health for over 50 years. Our mission is to provide accessible, high-quality healthcare to every individual, fostering a healthier future for our community through dedication, innovation, and compassion.</p>
@@ -33,12 +57,13 @@
     </div>
 </section>
 
+<!-- Departments Section -->
 <section id="departments" class="landing-section section-dark">
     <h2>Our Departments</h2>
     <p>We offer a wide range of specialized medical services to meet all your healthcare needs, from routine check-ups to advanced surgical procedures.</p>
     <div class="card-grid">
         <div class="info-card">
-            <i class="fas fa-heart-pulse"></i>
+            <i class="fas fa-heartbeat"></i>
             <h3>Cardiology</h3>
             <p>State-of-the-art diagnostics and treatment for heart-related conditions.</p>
         </div>
@@ -121,10 +146,3 @@
 
 
 <?php include 'templates/footer.php'; ?>
-
-<script>
-    // Add Font Awesome for icons used in the new sections
-    const fontAwesomeScript = document.createElement('script');
-    fontAwesomeScript.src = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js";
-    document.head.appendChild(fontAwesomeScript);
-</script>
