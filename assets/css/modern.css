@@ -1,0 +1,227 @@
+/* assets/css/modern.css */
+
+/*--------------------------------------------------------------
+# Base Styles
+--------------------------------------------------------------*/
+:root {
+  --primary-color: #0d6efd;
+  --secondary-color: #6c757d;
+  --background-color: #f8f9fa;
+  --text-color: #212529;
+  --card-background: #ffffff;
+  --card-border-color: #dee2e6;
+  --futuristic-bg: #1a1a2e;
+  --futuristic-text: #e0e0e0;
+  --futuristic-primary: #00f5d4;
+  --futuristic-secondary: #9b59b6;
+  --futuristic-card: #162447;
+  --futuristic-border: #00f5d433;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--futuristic-bg);
+  color: var(--futuristic-text);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--futuristic-primary);
+}
+
+/*--------------------------------------------------------------
+# Loader Styles
+--------------------------------------------------------------*/
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--futuristic-bg);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.loading svg polyline {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loading svg polyline#back {
+  fill: none;
+  stroke: #ff4d5033;
+}
+
+.loading svg polyline#front {
+  fill: none;
+  stroke: #ff4d4f;
+  stroke-dasharray: 48, 144;
+  stroke-dashoffset: 192;
+  animation: dash_682 1.4s linear infinite;
+}
+
+@keyframes dash_682 {
+  72.5% {
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Button Styles
+--------------------------------------------------------------*/
+.btn-primary {
+  background-color: var(--futuristic-primary);
+  color: var(--futuristic-bg);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px var(--futuristic-primary);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px var(--futuristic-primary);
+}
+
+/*--------------------------------------------------------------
+# Card Styles
+--------------------------------------------------------------*/
+.info-card {
+  background-color: var(--futuristic-card);
+  border: 1px solid var(--futuristic-border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--futuristic-primary);
+}
+
+/*--------------------------------------------------------------
+# Modern Form Styles
+--------------------------------------------------------------*/
+.modern-form-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px;
+  background-color: var(--futuristic-card);
+  border-radius: 10px;
+  border: 1px solid var(--futuristic-border);
+}
+
+.modern-form-title {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.modern-form-subtitle {
+  text-align: center;
+  margin-top: -1rem;
+  margin-bottom: 3rem;
+  color: var(--futuristic-text);
+}
+
+.modern-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.modern-form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.modern-form-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.modern-form-group input,
+.modern-form-group textarea,
+.modern-form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--futuristic-border);
+  border-radius: 5px;
+  background-color: var(--futuristic-bg);
+  color: var(--futuristic-text);
+}
+
+.modern-btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.modern-form-footer {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.modern-form-footer a {
+  color: var(--futuristic-primary);
+}
+
+/*--------------------------------------------------------------
+# Modern Stats Styles
+--------------------------------------------------------------*/
+.modern-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px 0;
+  background-color: var(--futuristic-card);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item i {
+  font-size: 2rem;
+  color: var(--futuristic-primary);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+/*--------------------------------------------------------------
+# Modern Header, Footer, and Hero Styles
+--------------------------------------------------------------*/
+.modern-header {
+  background-color: var(--futuristic-card);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--futuristic-border);
+}
+
+.modern-footer {
+  background-color: var(--futuristic-card);
+  padding: 1rem 0;
+  border-top: 1px solid var(--futuristic-border);
+  text-align: center;
+}
+
+.modern-hero {
+  background: url('../images/hero-bg.jpg') no-repeat center center/cover;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.modern-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
