@@ -1,0 +1,596 @@
+/* gutu-hospital/assets/css/dashboard.css */
+
+/* --- Variables for a Futuristic Theme --- */
+:root {
+    --primary-bg-color: #1a1a2e; /* Dark Blue-Purple */
+    --secondary-bg-color: #16213e; /* Slightly Lighter Dark Blue */
+    --accent-color: #e94560; /* Vibrant Red-Pink for highlights */
+    --text-color: #e0e0e0; /* Light Grey for readability */
+    --soft-text-color: #a0a0b0; /* Softer Grey for secondary text */
+    --border-color: #0f3460; /* Darker blue for subtle borders */
+    --hover-color: #533483; /* Purple on hover */
+    --success-color: #4CAF50;
+    --error-color: #F44336;
+    --pending-color: #FFC107;
+    --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    --input-bg-color: #0f3460;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* More modern font stack */
+    background-color: var(--primary-bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* --- General Dashboard Layout --- */
+.dashboard-body {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--primary-bg-color); /* Ensure full body uses primary background */
+}
+
+.sidebar {
+    width: 280px; /* Slightly wider for a more substantial feel */
+    background-color: var(--secondary-bg-color);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color); /* Subtle border */
+    box-shadow: 2px 0 15px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 10;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 3.5rem; /* More space */
+    border-bottom: 1px dashed var(--border-color); /* Futuristic separator */
+    padding-bottom: 1.5rem;
+}
+
+.sidebar-header h2 {
+    color: var(--accent-color); /* Brand with accent color */
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 1.5px; /* Spaced out for modern look */
+    text-shadow: 0 0 10px rgba(233, 69, 96, 0.5); /* Glowing effect */
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    color: var(--soft-text-color);
+    padding: 1.2rem 1.5rem; /* Increased padding */
+    border-radius: 10px; /* More rounded corners */
+    margin-bottom: 0.8rem; /* More spacing */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    font-size: 1.05rem;
+    text-decoration: none; /* Remove underline */
+}
+
+.sidebar-nav li a i {
+    margin-right: 15px; /* More space for icons */
+    font-size: 1.3rem; /* Slightly larger icons */
+    color: var(--accent-color); /* Icons use accent color */
+    transition: color 0.3s ease;
+}
+
+.sidebar-nav li a:hover {
+    background-color: var(--hover-color);
+    color: #FFF;
+    transform: translateX(5px); /* Subtle slide effect */
+}
+.sidebar-nav li a.active {
+    background-color: var(--accent-color);
+    color: #FFF;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4); /* Glow for active */
+    transform: scale(1.02);
+}
+.sidebar-nav li a.active i {
+    color: #FFF; /* Active icon turns white */
+}
+
+
+.logout-btn {
+    background: var(--error-color);
+    color: white;
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    display: block; /* Make it block level to take full width */
+    font-weight: bold;
+}
+.logout-btn:hover {
+    background-color: #d32f2f; /* Darker red on hover */
+    transform: translateY(-3px);
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 3rem 4rem; /* More generous padding */
+    overflow-y: auto;
+    background-color: var(--primary-bg-color);
+}
+
+.main-content h1 {
+    font-size: 3rem; /* Larger, more impactful heading */
+    color: var(--text-color);
+    border-bottom: 3px solid var(--accent-color); /* Thicker accent line */
+    padding-bottom: 0.8rem;
+    margin-bottom: 3rem; /* More space below heading */
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(255,255,255,0.1); /* Subtle glow */
+}
+
+/* --- Dashboard Widgets & Cards --- */
+.kpi-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Slightly larger min-width */
+    gap: 2rem; /* Increased gap */
+    margin-bottom: 3rem;
+}
+
+.card {
+    background: var(--secondary-bg-color);
+    padding: 2rem; /* More padding */
+    border-radius: 15px; /* More rounded */
+    box-shadow: var(--card-shadow); /* Deeper shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color); /* Subtle border */
+    position: relative;
+    overflow: hidden; /* For potential background effects */
+}
+.card:hover {
+    transform: translateY(-8px); /* Lift effect on hover */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.card::before { /* Subtle futuristic pattern/glow */
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(var(--accent-color-rgb), 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+.card:hover::before {
+    opacity: 0.5;
+}
+
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.4rem; /* Larger title */
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+.card h3 i {
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+.card .value {
+    font-size: 3.5rem; /* Much larger value */
+    font-weight: 700;
+    color: #FFF;
+    letter-spacing: -1px; /* Tighter for large numbers */
+    text-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+.card .label { /* Added for better structure for KPI */
+    color: var(--soft-text-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.card-qr {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-qr img {
+    max-width: 220px; /* Slightly larger QR */
+    margin: 1.5rem auto 1rem auto;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 20px rgba(var(--accent-color-rgb), 0.3); /* Accent glow */
+}
+
+
+/* --- Tables --- */
+.data-table {
+    width: 100%;
+    border-collapse: separate; /* Use separate to allow border-radius on cells */
+    border-spacing: 0; /* Remove default spacing */
+    margin-top: 2.5rem;
+    background-color: var(--secondary-bg-color);
+    border-radius: 15px; /* Rounded table corners */
+    overflow: hidden; /* Ensures border radius is visible */
+    box-shadow: var(--card-shadow);
+}
+
+.data-table th, .data-table td {
+    padding: 1.2rem 1.5rem; /* More padding */
+    text-align: left;
+    border-bottom: 1px solid var(--border-color); /* Subtle dividers */
+    color: var(--soft-text-color);
+}
+.data-table th:first-child { border-top-left-radius: 15px; }
+.data-table th:last-child { border-top-right-radius: 15px; }
+.data-table tr:last-child td:first-child { border-bottom-left-radius: 15px; }
+.data-table tr:last-child td:last-child { border-bottom-right-radius: 15px; }
+
+
+.data-table th {
+    background-color: var(--input-bg-color); /* Darker header */
+    font-weight: 700;
+    color: var(--text-color);
+    text-transform: uppercase; /* Modern look */
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+.data-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+.data-table tbody tr:hover {
+    background-color: rgba(var(--accent-color-rgb), 0.1); /* Subtle accent hover */
+    color: var(--text-color);
+}
+.data-table tbody tr:last-child td {
+    border-bottom: none; /* No border on last row */
+}
+
+
+/* --- Status Badges (for tables) --- */
+.status-badge {
+    padding: 0.5rem 1rem; /* More substantial badge */
+    border-radius: 20px; /* More pill-like */
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #FFF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block; /* Ensure padding works */
+}
+
+.status-approved { background-color: var(--accent-color); box-shadow: 0 0 8px rgba(233, 69, 96, 0.5); }
+.status-checked-in { background-color: #FFA000; box-shadow: 0 0 8px rgba(255, 160, 0, 0.5); } /* Darker Orange */
+.status-completed { background-color: var(--success-color); box-shadow: 0 0 8px rgba(76, 175, 80, 0.5); }
+.status-cancelled, .status-declined { background-color: var(--error-color); box-shadow: 0 0 8px rgba(244, 67, 54, 0.5); }
+.status-pending { background-color: var(--pending-color); box-shadow: 0 0 8px rgba(255, 193, 7, 0.5); }
+
+
+/* --- Forms inside Dashboard --- */
+.form-container {
+    max-width: 800px; /* Wider forms */
+    margin: 2rem 0;
+    background-color: var(--secondary-bg-color);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+}
+
+.form-group { /* Added for better input styling */
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: calc(100% - 24px); /* Account for padding */
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--accent-color-rgb), 0.3); /* Glow on focus */
+}
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.btn { /* General button styles */
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    text-decoration: none; /* For button links */
+    display: inline-block;
+}
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(var(--accent-color-rgb), 0.4);
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(var(--accent-color-rgb), 0.6);
+}
+
+.form-container .btn {
+    margin-top: 1.5rem; /* More space */
+}
+
+/* --- Queue View --- */
+.queue-container {
+    text-align: center;
+    padding: 4rem; /* More padding */
+    background-color: var(--secondary-bg-color);
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    margin-top: 2rem;
+    border: 1px solid var(--border-color);
+}
+.queue-number {
+    font-size: 8rem; /* Larger queue number */
+    font-weight: 800; /* Bolder */
+    color: var(--accent-color);
+    margin: 1.5rem 0;
+    text-shadow: 0 0 25px rgba(233, 69, 96, 0.7); /* Stronger glow */
+    animation: pulse 2s infinite alternate; /* Pulsing animation */
+}
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.05); opacity: 0.9; }
+}
+.queue-message {
+    font-size: 1.8rem; /* Larger message */
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+
+
+/* --- ADD THIS TO THE END OF dashboard.css --- */
+
+/* Loading Spinner Animation */
+.loader {
+    border: 8px solid rgba(var(--accent-color-rgb), 0.2); /* Transparent accent color */
+    border-top: 8px solid var(--accent-color); /* Vibrant accent */
+    border-radius: 50%;
+    width: 70px; /* Larger loader */
+    height: 70px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+    box-shadow: 0 0 15px rgba(var(--accent-color-rgb), 0.7); /* Glow effect */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Button Styles for Confirmation */
+.btn-danger {
+    background-color: var(--error-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+}
+.btn-danger:hover {
+    background-color: #d32f2f;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(244, 67, 54, 0.6);
+}
+.btn-secondary {
+    background-color: #4A4A6A; /* Darker secondary for buttons */
+    color: white;
+    box-shadow: 0 4px 15px rgba(74, 74, 106, 0.3);
+}
+.btn-secondary:hover {
+    background-color: #3e3e5c;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(74, 74, 106, 0.5);
+}
+
+
+/* Popup Notification Styling */
+.popup-notification {
+    position: fixed;
+    top: 30px; /* Slightly lower */
+    right: 30px; /* Slightly inward */
+    padding: 1.2rem 2rem; /* More padding */
+    border-radius: 12px; /* More rounded */
+    color: white;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4); /* Deeper shadow */
+    opacity: 0;
+    transform: translateX(120%); /* Start further out */
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* More dynamic animation */
+    font-size: 1.1rem;
+    border-left: 5px solid; /* Accent border */
+}
+.popup-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+.popup-notification.success {
+    background-color: #283747; /* Darker background */
+    border-left-color: var(--success-color);
+}
+.popup-notification.error {
+    background-color: #283747; /* Darker background */
+    border-left-color: var(--error-color);
+}
+
+/* Utility to convert HEX to RGB for rgba() usage */
+/* This would ideally be done with a preprocessor, but can be added manually */
+/* Example for var(--accent-color): #e94560 -> 233, 69, 96 */
+/* Add these as new CSS variables if needed for more rgba usage: */
+/* :root { --accent-color-rgb: 233, 69, 96; } */
+
+
+/* --- Responsive Design --- */
+@media (max-width: 1200px) { /* Adjust for slightly larger tablets */
+    .main-content {
+        padding: 2.5rem 3rem;
+    }
+    .sidebar {
+        width: 250px;
+    }
+    .kpi-cards {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-body {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 1rem 0.5rem; /* Less vertical padding */
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        border-right: none;
+        border-bottom: 2px solid var(--border-color); /* Thicker border */
+        box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    }
+    .sidebar-header {
+        display: none;
+    }
+    .sidebar-nav {
+        display: flex;
+        flex-grow: 1;
+        justify-content: space-around; /* Distribute items */
+    }
+    .sidebar-nav li {
+        margin: 0 0.3rem; /* Tighter spacing */
+    }
+    .sidebar-nav li a {
+        padding: 0.7rem 0.8rem; /* Smaller pads */
+        border-radius: 8px;
+        flex-direction: column; /* Stack icon and text */
+        font-size: 0.85rem;
+    }
+    .sidebar-nav li a i {
+        margin-right: 0; /* No margin on right */
+        margin-bottom: 5px; /* Space between icon and text */
+        font-size: 1.1rem;
+    }
+    .sidebar-nav li a span, .logout-btn span {
+        display: block; /* Make text visible again, but smaller */
+        font-size: 0.75rem;
+    }
+    .logout-btn {
+        margin-left: 0.5rem;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+        width: auto; /* Adjust width */
+    }
+    .logout-btn i { /* Added for mobile logout button icon */
+        margin-right: 5px;
+    }
+    .main-content {
+        padding: 1.5rem;
+    }
+    .main-content h1 {
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+    }
+    .kpi-cards {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    .card {
+        padding: 1.5rem;
+    }
+    .card .value {
+        font-size: 3rem;
+    }
+    .queue-number {
+        font-size: 6rem;
+    }
+    .queue-message {
+        font-size: 1.3rem;
+    }
+    .data-table th, .data-table td {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+    .form-container {
+        padding: 1.5rem;
+    }
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) { /* Even smaller mobile devices */
+    .sidebar-nav li a {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    .sidebar-nav li a i {
+        font-size: 1rem;
+    }
+    .sidebar-nav li a span, .logout-btn span {
+        font-size: 0.7rem;
+    }
+    .logout-btn {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    .main-content h1 {
+        font-size: 1.8rem;
+    }
+    .card .value {
+        font-size: 2.5rem;
+    }
+    .queue-number {
+        font-size: 4.5rem;
+    }
+}
